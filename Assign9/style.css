@@ -1,0 +1,110 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: white;
+}
+
+/* Main yellow background */
+
+.collage {
+    width: 600px;
+    height: 510px;
+    background-color: #d5b900;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Scenic background */
+
+.collage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        #e7a36d 0%,
+        #7b9d91 35%,
+        #176a82 65%,
+        #a1b78a 100%
+    );
+}
+
+/* Common circle styling */
+
+.animal {
+    position: absolute;
+    width: 36%;
+    height: 40%;
+    border: 5px solid #d5b900;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.animal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Top left */
+
+.wolf {
+    top: 2%;
+    left: 5%;
+}
+
+/* Top right */
+
+.tiger {
+    top: 2%;
+    right: 3%;
+}
+
+/* Center circle */
+
+.center {
+    width: 36%;
+    height: 42%;
+    top: 28%;
+    left: 32%;
+    z-index: 3;
+}
+
+/* Bottom left */
+
+.lion {
+    bottom: 2%;
+    left: 5%;
+}
+
+/* Bottom right */
+
+.bear {
+    bottom: 2%;
+    right: 3%;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .collage {
+        width: 95vw;
+        height: 80vw;
+    }
+
+    .animal {
+        border-width: 3px;
+    }
+
+}

@@ -1,0 +1,128 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/* Main grid container */
+
+.gallery {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    grid-template-rows: 220px 220px 180px;
+
+    gap: 10px;
+}
+
+/* Common card styling */
+
+.card {
+    position: relative;
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;
+
+    padding: 20px;
+}
+
+/* Blog titles */
+
+.card h3 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+/* Read post text */
+
+.card span {
+    position: absolute;
+
+    bottom: 20px;
+    right: 20px;
+
+    font-size: 11px;
+}
+
+/* Individual images */
+
+.flowers {
+    background-image:
+    url("images/flowers.jpg");
+}
+
+.city {
+    background-image:
+    url("images/city.jpg");
+
+    grid-column: span 2;
+}
+
+.ocean {
+    background-image:
+    url("images/ocean.jpg");
+
+    grid-column: span 2;
+}
+
+.building {
+    background-image:
+    url("images/building.jpg");
+}
+
+.horizon {
+    background-image:
+    url("images/horizon.jpg");
+}
+
+.water {
+    background-image:
+    url("images/water.jpg");
+}
+
+.table {
+    background-image:
+    url("images/table.jpg");
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+
+        grid-template-rows: repeat(4, 180px);
+    }
+
+    .city,
+    .ocean {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .card {
+        min-height: 200px;
+    }
+
+    .city,
+    .ocean {
+        grid-column: span 1;
+    }
+}
